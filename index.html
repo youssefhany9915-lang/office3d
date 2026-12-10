@@ -2,6 +2,17 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مكتبك الافتراضي</title>
-<meta http-equiv="refresh" content="0; url=./2-index.html">
 <style>html,body{margin:0;height:100%;background:#fdfcfb;font-family:system-ui,sans-serif;display:grid;place-items:center;color:#3b3330}</style>
-</head><body><p>بيفتح المكتب…</p><script>location.replace("./2-index.html");</script></body></html>
+</head><body><p>بيفتح المكتب…</p>
+<script>
+(async function () {
+  for (var n = 20; n >= 1; n--) {
+    var url = "./" + n + "-index.html";
+    try {
+      var res = await fetch(url, { method: "HEAD", cache: "no-store" });
+      if (res.ok) { location.replace(url); return; }
+    } catch (e) {}
+  }
+  document.body.innerHTML = "<p>مفيش نسخة مرفوعة.</p>";
+})();
+</script></body></html>
