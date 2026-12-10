@@ -5,15 +5,13 @@
 <style>html,body{margin:0;height:100%;background:#fdfcfb;font-family:system-ui,sans-serif;display:grid;place-items:center;color:#3b3330}</style>
 </head><body><p>بيفتح المكتب…</p>
 <script>
-(async function () {
-  var order = [10, 4];
-  for (var i = 0; i < order.length; i++) {
-    var url = "./" + order[i] + "-index.html";
-    try {
-      var res = await fetch(url, { method: "HEAD", cache: "no-store" });
-      if (res.ok) { location.replace(url); return; }
-    } catch (e) {}
+(async function(){
+  var order=[47,46,45,10,4];
+  for(var i=0;i<order.length;i++){
+    var url="./"+order[i]+"-index.html";
+    try{ var res=await fetch(url,{method:"HEAD",cache:"no-store"}); if(res.ok){ location.replace(url+location.search); return; } }catch(e){}
   }
-  document.body.innerHTML = "<p>مفيش نسخة مرفوعة.</p>";
+  location.replace("./4-index.html"+location.search);
 })();
-</script></body></html>
+</script>
+</body></html>
