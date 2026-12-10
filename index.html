@@ -6,8 +6,9 @@
 </head><body><p>بيفتح المكتب…</p>
 <script>
 (async function () {
-  for (var n = 20; n >= 1; n--) {
-    var url = "./" + n + "-index.html";
+  var order = [7, 4];
+  for (var i = 0; i < order.length; i++) {
+    var url = "./" + order[i] + "-index.html";
     try {
       var res = await fetch(url, { method: "HEAD", cache: "no-store" });
       if (res.ok) { location.replace(url); return; }
